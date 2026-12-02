@@ -97,7 +97,41 @@ class SchedulerExtension extends AbstractExtension
             return $isoDate;
         }
 
-        return $date->format('Y-m-d H:i');
+        $now = new \DateTimeImmutable('now', $date->getTimezone());
+        $seconds = $now->getTimestamp() - $date->getTimestamp();
+
+        if ($seconds >= 0 && $seconds < 60) {
+            return 'Just now';
+        }
+
+        $isFuture = $seconds < 0;
+        $absoluteSeconds = abs($seconds);
+        $minutes = intdiv($absoluteSeconds, 60);
+        $hours = intdiv($absoluteSeconds, 3600);
+        $days = intdiv($absoluteSeconds, 86400);
+
+        if ($days >= 1) {
+            return $this->formatRelativeValue($days, 'day', $isFuture);
+        }
+
+        if ($hours >= 1) {
+            return $this->formatRelativeValue($hours, 'hour', $isFuture);
+        }
+
+        if ($minutes >= 1) {
+            return $this->formatRelativeValue($minutes, 'minute', $isFuture);
+        }
+
+        return $isFuture ? 'In a few seconds' : 'Just now';
+    }
+
+    private function formatRelativeValue(int $value, string $unit, bool $isFuture): string
+    {
+        $label = $value === 1 ? $unit : $unit . 's';
+
+        return $isFuture
+            ? \sprintf('In %d %s', $value, $label)
+            : \sprintf('%d %s ago', $value, $label);
     }
 
     public function exitCodeDescription(?int $exitCode): string

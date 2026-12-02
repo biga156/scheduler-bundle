@@ -7,7 +7,6 @@ namespace Caeligo\SchedulerBundle\Tests\Unit\Service;
 use Caeligo\SchedulerBundle\Attribute\AsSchedulableCommand;
 use Caeligo\SchedulerBundle\Service\CommandDiscoveryService;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -45,17 +44,15 @@ class IntervalTestCommand extends Command
 
 class CommandDiscoveryServiceTest extends TestCase
 {
-    private Application $application;
     private CommandDiscoveryService $service;
 
     protected function setUp(): void
     {
-        $this->application = new Application();
-        $this->application->add(new SchedulableTestCommand());
-        $this->application->add(new NotSchedulableTestCommand());
-        $this->application->add(new IntervalTestCommand());
-
-        $this->service = new CommandDiscoveryService($this->application);
+        $this->service = new CommandDiscoveryService([
+            new SchedulableTestCommand(),
+            new NotSchedulableTestCommand(),
+            new IntervalTestCommand(),
+        ]);
     }
 
     public function testDiscoverFindsSchedulableCommands(): void
@@ -130,9 +127,9 @@ class CommandDiscoveryServiceTest extends TestCase
         $this->assertSame($first, $second);
     }
 
-    public function testDiscoverWithNullApplication(): void
+    public function testDiscoverWithEmptyIterable(): void
     {
-        $service = new CommandDiscoveryService(null);
+        $service = new CommandDiscoveryService([]);
         $this->assertEquals([], $service->discover());
     }
 }
