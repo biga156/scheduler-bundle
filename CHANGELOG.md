@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-02
+
 ### Fixed
 
 - Restored relative human-readable output in `scheduler_ago` Twig filter (`Just now`, `X minutes ago`, `X hours ago`, `X days ago`) and added safe handling for future timestamps.
