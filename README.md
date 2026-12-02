@@ -151,7 +151,7 @@ A standalone web dashboard ships with the bundle — no separate admin package o
 | Document | Description |
 |----------|-------------|
 | [Configuration Reference](docs/configuration.md) | All configuration options in detail |
-| [CLI Reference](docs/cli.md) | Detailed usage of all 9 console commands |
+| [CLI Reference](docs/cli.md) | Detailed usage of all 10 console commands |
 | [Dashboard Guide](docs/dashboard.md) | Web dashboard features and usage |
 | [Scheduling Guide](docs/scheduling.md) | Cron expressions, intervals, and task options |
 | [Architecture & Storage](docs/architecture.md) | File-based storage, locking, and internals |

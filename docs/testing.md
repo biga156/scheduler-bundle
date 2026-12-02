@@ -84,7 +84,7 @@ Tests file-based state and log storage using a temporary directory:
 
 ### CommandDiscoveryServiceTest
 
-Tests attribute-based command discovery using a real Symfony Application with test command fixtures:
+Tests attribute-based command discovery using an iterable command fixture set:
 - Discovering `#[AsSchedulableCommand]` commands
 - Excluding non-decorated commands
 - Correct metadata extraction
