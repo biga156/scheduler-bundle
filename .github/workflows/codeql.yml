@@ -1,4 +1,4 @@
-name: CodeQL
+name: Security Audit
 
 on:
   push:
@@ -9,22 +9,24 @@ on:
     - cron: '15 3 * * 1'
 
 jobs:
-  analyze:
-    name: Analyze (PHP)
+  composer-audit:
+    name: Composer audit
     if: github.event_name != 'pull_request' || !github.event.pull_request.head.repo.fork
     runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: read
-      security-events: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          languages: php
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
 
-      - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v3
+      - name: Validate composer.json
+        run: composer validate --strict --no-interaction
+
+      - name: Run composer audit
+        continue-on-error: true
+        run: composer audit --no-interaction

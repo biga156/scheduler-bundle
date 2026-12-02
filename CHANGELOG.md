@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Added CI workflow for Composer validation and PHPUnit across supported PHP/Symfony version combinations.
-- Added CodeQL security scanning workflow with safer fork-PR handling.
+- Added Composer security audit workflow with safer fork-PR handling.
 - Added Dependabot configuration for Composer and GitHub Actions updates.
 
 ## [1.1.1] - 2026-05-03
